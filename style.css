@@ -1,0 +1,54 @@
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+nav {
+    height: 100px;
+    background-color: #043d16;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+ul {
+    width: 100%;
+    margin: 0px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+    box-sizing: border-box;
+    gap: 100px;
+}
+
+li {
+    color: white;
+    font-family: sans-serif;
+    font-size: 18;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.seta {
+    font-size: 14px;
+    margin-left: 4px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.logo {
+    width: auto;
+    flex-shrink: 0;
+    margin-right: 40px;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+}
