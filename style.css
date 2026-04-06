@@ -1,35 +1,56 @@
 body {
     margin: 0px;
     padding: 0px;
+    overflow-x: hidden;
+    background-color: #f0f0f0;
+}
+
+.cabecalho {
+    width: 100%;
+    height: 500px;
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('image.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
 }
 
 nav {
     height: 100px;
-    background-color: #043d16;
-    display: flex;
-    align-items: center;
+    background-color: rgba(0,61,17,0.7);
     width: 100%;
 }
 
-ul {
+.container-cabecalho {
     width: 100%;
-    margin: 0px;
-    padding: 0 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    list-style-type: none;
+    max-width: 1200px; 
+    margin: 0 auto;    
+    padding: 0 50px;  
     box-sizing: border-box;
-    gap: 100px;
+    display: flex;
+    align-items: center; 
+    height: 100%;      
 }
+
+ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    width: 100%;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
 
 li {
     color: white;
     font-family: sans-serif;
-    font-size: 18;
+    font-size: 20px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
+    padding: 8px 15px;
 }
 
 .seta {
@@ -38,17 +59,55 @@ li {
 }
 
 img {
-    display: block;
     max-width: 100%;
 }
 
 .logo {
-    width: auto;
-    flex-shrink: 0;
-    margin-right: 40px;
+    padding: 0;
 }
 
 .logo img {
-    height: 70px;
+    height: 80px; 
     width: auto;
+    display: block;
+}
+
+.conteudo-cabecalho {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    font-family: sans-serif;
+}
+
+.conteudo-cabecalho h1 {
+    font-size: 48px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
+}
+
+.conteudo-cabecalho p {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .container-cabecalho {
+        padding: 0 20px;
+    }
+    
+    ul {
+        gap: 10px;
+    }
+    
+    li {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+    
+    .logo img {
+        height: 50px;
+    }
 }
