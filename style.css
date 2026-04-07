@@ -8,7 +8,7 @@ body {
 .cabecalho {
     width: 100%;
     height: 500px;
-    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('image.jpg');
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('../IMG/image.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -23,9 +23,8 @@ nav {
 
 .container-cabecalho {
     width: 100%;
-    max-width: 1200px; 
+    max-width: 1200px; /*Não importa o tamanho da tela, o conteúdo não pode ser maior que 1200px.*/
     margin: 0 auto;    
-    padding: 0 50px;  
     box-sizing: border-box;
     display: flex;
     align-items: center; 
@@ -48,7 +47,6 @@ li {
     font-family: sans-serif;
     font-size: 20px;
     font-weight: 500;
-    white-space: nowrap;
     cursor: pointer;
     padding: 8px 15px;
 }
@@ -109,5 +107,78 @@ img {
     
     .logo img {
         height: 50px;
+    }
+}
+
+h2 {
+    text-align: center;
+    color: #3C593B;
+    font-size: 34px;
+}
+
+.ciclo-completo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px; /* O limite de largura */
+    margin: 0 auto;    /* Centraliza o conteúdo */
+    padding: 0 50px;   /* Espaçamento interno lateral */
+}
+
+.ciclo-completo-conteudo {
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    flex: 0 1 250px;
+    margin-bottom: 20px;
+    border: 3px solid #0000004D;
+}
+
+.ciclo-completo-conteudo h3{
+    font-size: 22px;
+    word-break: break-word;
+    color: #3C593B;
+    margin: 5px 0;
+}
+
+.ciclo-completo-conteudo p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.ciclo-completo-conteudo img {
+    width: 150px;
+    height: 150px; 
+}
+
+.icone-cor-sustentabilidade{
+    background-color: #E8F5E9;
+    border-color: #C8E6C9;
+}
+
+.icone-cor-mineracao{ 
+    background-color: #F5F5F5;
+    border-color: #E0E0E0;
+}
+.icone-cor-laboratorio{ 
+    background-color: #E3F2FD;
+    border-color: #BBDEFB;
+}
+
+.icone-cor-produto{ 
+    background-color: #E0EFE0; 
+    border-color: #A8D1A8;
+}
+
+@media (max-width: 768px) { 
+    .ciclo-completo {
+        justify-content: center; /* Muda de space-between para center */
+        flex-direction: column;  /* Muda de lado-a-lado para um-em-cima-do-outro */
+        align-items: center;
+    }
+    
+    .ciclo-completo-conteudo {
+        width: 90%; 
     }
 }
