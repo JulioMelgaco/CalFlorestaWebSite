@@ -1,24 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    margin: 0px;
-    padding: 0px;
-    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
     background-color: #f0f0f0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background-color: rgb(1, 61, 21);
+    z-index: 1;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar-logo {
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbar-container .navbar-menu {
+    display: flex;
+    text-align: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.navbar-container .navbar-menu li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 3px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;/*TAlvez tenha q tirar*/
+    transition: all 0.7s ease;/*Animação de transição dos itens da navbar*/
+    white-space: nowrap;
+}
+
+.navbar-container .navbar-menu li a:hover {
+    color: #3C593B;
+    background: rgba(188,212,229,0.8);
+    border: 2px solid #fff;
+}
+
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background: #fff;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-container .navbar-menu.active {
+    display: flex;
+}
+
+@media (max-width: 800px) {
+    .navbar {
+        backdrop-filter: none;
+    }
+
+    .navbar-container .navbar-menu {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.7rem !important; /*quando a tela for menor que 800px, o espaçamento entre os itens do menu DEVE ser 1.7rem*/
+        position: absolute;
+        height: 100vh;
+        width: 250px;
+        top: 0;
+        right: 0;
+        padding: 5rem 1.5rem;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+    }
+
+    .navbar-toggle {
+        display: block;
+        z-index: 1;
+    }
+
+        .navbar-toggle.active .bar:nth-child(2){
+        opacity: 0;
+    }
+
+    .navbar-toggle.active .bar:nth-child(1){
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .navbar-toggle.active .bar:nth-child(3){
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px){
+    .navbar-container {
+        padding: 0 1rem;
+    }
+
+    .navbar-logo {
+        font-size: 1.7rem;
+    }
+
+    .navbar-container .navbar-menu li a {
+        font-size: 1.2rem;
+        padding: 3px 15px;
+    }
+
 }
 
 .cabecalho {
     width: 100%;
     height: 500px;
-    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('../IMG/image.jpg');
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('/IMG/image.jpg');
     background-size: cover;
     background-position: center;
-    display: flex;
+    display: flex;  
     flex-direction: column;
-}
-
-nav {
-    height: 100px;
-    background-color: rgba(0,61,17,0.7);
-    width: 100%;
 }
 
 .container-cabecalho {
@@ -29,45 +157,12 @@ nav {
     display: flex;
     align-items: center; 
     height: 100%;      
-}
-
-ul {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; 
-    width: 100%;
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-}
-
-
-li {
-    color: white;
-    font-family: sans-serif;
-    font-size: 20px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 8px 15px;
-}
-
-.seta {
-    font-size: 14px;
-    margin-left: 4px;
+    padding: 0 50px;
 }
 
 img {
-    max-width: 100%;
-}
-
-.logo {
-    padding: 0;
-}
-
-.logo img {
-    height: 80px; 
     width: auto;
-    display: block;
+    height: 75px;
 }
 
 .conteudo-cabecalho {
@@ -93,7 +188,7 @@ img {
 
 @media (max-width: 768px) {
     .container-cabecalho {
-        padding: 0 20px;
+        padding: 0 50px;
     }
     
     ul {
@@ -114,6 +209,11 @@ h2 {
     text-align: center;
     color: #3C593B;
     font-size: 34px;
+    margin-bottom: 40px; 
+}
+
+main {
+    padding: 60px 0; 
 }
 
 .ciclo-completo {
@@ -148,8 +248,8 @@ h2 {
 }
 
 .ciclo-completo-conteudo img {
-    width: 150px;
-    height: 150px; 
+    width: 100px;
+    height: 100px;
 }
 
 .icone-cor-sustentabilidade{
@@ -161,6 +261,7 @@ h2 {
     background-color: #F5F5F5;
     border-color: #E0E0E0;
 }
+
 .icone-cor-laboratorio{ 
     background-color: #E3F2FD;
     border-color: #BBDEFB;
