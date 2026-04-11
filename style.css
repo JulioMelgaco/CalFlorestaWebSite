@@ -85,6 +85,53 @@ body {
     display: flex;
 }
 
+.has-submenu {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    list-style: none;
+    background-color: rgb(1, 61, 21); 
+    padding: 10px 0;
+    border-radius: 10px;
+}
+
+@media (min-width: 801px) {
+    .submenu {
+        position: absolute;
+        top: 100%; /* Aparece logo abaixo do item pai */
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 180px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .has-submenu:hover .submenu {
+        display: block;
+    }
+    
+    .submenu li a {
+        font-size: 1rem !important; 
+        display: block;
+        padding: 10px 20px !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .submenu {
+        position: static; 
+        width: 100%;
+        background: rgba(0, 0, 0, 0.1); 
+        margin-top: 10px;
+    }
+
+    .has-submenu.active .submenu {
+        display: block;
+    }
+
+}
+
 @media (max-width: 800px) {
     .navbar {
         backdrop-filter: none;
@@ -94,7 +141,7 @@ body {
         display: none;
         flex-direction: column;
         align-items: flex-start;
-        gap: 1.7rem !important; /*quando a tela for menor que 800px, o espaçamento entre os itens do menu DEVE ser 1.7rem*/
+        gap: 1.7rem !important; 
         position: absolute;
         height: 100vh;
         width: 250px;
@@ -142,7 +189,7 @@ body {
 .cabecalho {
     width: 100%;
     height: 500px;
-    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('/IMG/image.jpg');
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('/IMG/WhatsApp\ Image\ 2026-04-11\ at\ 18.02.13\ \(3\).jpeg');
     background-size: cover;
     background-position: center;
     display: flex;  
@@ -209,11 +256,7 @@ h2 {
     text-align: center;
     color: #3C593B;
     font-size: 34px;
-    margin-bottom: 40px; 
-}
-
-main {
-    padding: 60px 0; 
+    margin: 40px; 
 }
 
 .ciclo-completo {
@@ -283,3 +326,63 @@ main {
         width: 90%; 
     }
 }
+
+.sobrenos {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    max-width: 1200px; /* O limite de largura */
+    margin: 0 auto;    /* Centraliza o conteúdo */
+    padding: 0 50px;   /* Espaçamento interno lateral */
+    text-align: center;
+}
+
+h3 {
+    color: #3C593B;
+    font-size: 34px;
+    margin-top: 40px;
+}
+
+.sobrenos-video {
+    margin: 40px 0;
+    width: 100%; 
+    max-width: 700px;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+
+.sobrenos-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px; 
+}
+
+.sobrenos p{
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.sobrenos p:first-of-type {
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+.sobrenos p:last-of-type {
+    margin-bottom: 40px;
+}
+
+@media (max-width: 480px) {
+    .sobrenos {
+        padding: 0 20px;
+    }
+    
+    h3 {
+        font-size: 28px; 
+    }
+}
+
