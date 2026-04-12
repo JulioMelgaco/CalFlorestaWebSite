@@ -494,16 +494,6 @@ h3 {
     );
 }
 
-.timeline-item:first-child {
-    clip-path: polygon(
-        0% 0%, 
-        calc(100% - 25px) 0%, 
-        100% 50%, 
-        calc(100% - 25px) 100%, 
-        0% 100%
-    );
-}
-
 .timeline-item:hover {
     background-color: #1a2e1a; 
 }
@@ -556,4 +546,38 @@ h3 {
     line-height: 1.8; 
     text-align: center;
 }
+
+.qualidade {
+    max-width: 1200px;
+    margin: 80px auto; 
+    padding: 0 50px; 
+    text-align: center;
+}
+
+.qualidade h3 {
+    font-family: 'Georgia', serif; 
+    color: #3C593B; 
+    font-size: 48px;
+    font-weight: normal; 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+
+.qualidade h3::after {
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 3px; 
+    background-color: #C19A6B; 
+    margin: 15px auto 0 auto; 
+}
+
+.qualidade p {
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    line-height: 1.8; 
+    text-align: center; 
+}
+
 
