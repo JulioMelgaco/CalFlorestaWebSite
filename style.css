@@ -53,7 +53,7 @@ body {
     font-weight: 500;
     padding: 3px 20px;
     border-radius: 20px;
-    border: 2px solid transparent;/*TAlvez tenha q tirar*/
+    border: 2px solid transparent;
     transition: all 0.7s ease;/*Animação de transição dos itens da navbar*/
     white-space: nowrap;
 }
@@ -100,7 +100,7 @@ body {
 @media (min-width: 801px) {
     .submenu {
         position: absolute;
-        top: 100%; /* Aparece logo abaixo do item pai */
+        top: 100%;
         left: 50%;
         transform: translateX(-50%);
         min-width: 180px;
@@ -212,6 +212,8 @@ img {
     height: 75px;
 }
 
+
+
 .conteudo-cabecalho {
     flex: 1;
     display: flex;
@@ -254,18 +256,30 @@ img {
 
 h2 {
     text-align: center;
-    color: #3C593B;
-    font-size: 34px;
-    margin: 40px; 
+    font-family: 'Georgia', serif; 
+    color: #3C593B; 
+    font-weight: normal;
+    font-size: 48px;
+    margin: 80px auto 40px auto; 
+    position: relative; 
+}
+
+h2::after {
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 3px; 
+    background-color: #C19A6B; 
+    margin: 15px auto 0 auto; 
 }
 
 .ciclo-completo {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    max-width: 1200px; /* O limite de largura */
-    margin: 0 auto;    /* Centraliza o conteúdo */
-    padding: 0 50px;   /* Espaçamento interno lateral */
+    max-width: 1200px;
+    margin: 0 auto 40px auto; 
+    padding: 0 50px;
 }
 
 .ciclo-completo-conteudo {
@@ -286,18 +300,22 @@ h2 {
 }
 
 .ciclo-completo-conteudo p {
-    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    text-align: center; 
     margin: 5px 0;
 }
 
 .ciclo-completo-conteudo img {
-    width: 100px;
-    height: 100px;
+    width: 50px;
+    height: 50px;
 }
 
 .icone-cor-sustentabilidade{
     background-color: #E8F5E9;
     border-color: #C8E6C9;
+    
 }
 
 .icone-cor-mineracao{ 
@@ -317,8 +335,8 @@ h2 {
 
 @media (max-width: 768px) { 
     .ciclo-completo {
-        justify-content: center; /* Muda de space-between para center */
-        flex-direction: column;  /* Muda de lado-a-lado para um-em-cima-do-outro */
+        justify-content: center;
+        flex-direction: column;  
         align-items: center;
     }
     
@@ -337,9 +355,16 @@ h2 {
     text-align: center;
 }
 
+.sobrenos h2 {
+    margin-top: 10px; /* Reduz a margem superior para ficar perto do 'Quem Somos' */
+    margin-bottom: 40px; /* Mantém o espaço para o vídeo */
+}
+
 h3 {
-    color: #3C593B;
-    font-size: 34px;
+    font-family: 'Georgia', serif; 
+    color: #3C593B; 
+    font-weight: normal;
+    font-size: 48px;
     margin-top: 40px;
 }
 
@@ -363,8 +388,11 @@ h3 {
 }
 
 .sobrenos p{
-    line-height: 1.6;
-    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    line-height: 1.8; 
+    text-align: center; 
 }
 
 .sobrenos p:first-of-type {
@@ -384,5 +412,148 @@ h3 {
     h3 {
         font-size: 28px; 
     }
+}
+
+.nossahistoria {
+    text-align: center;
+    max-width: 800px; 
+    margin: 80px auto;
+    padding: 0 20px; 
+}
+
+.nossahistoria .data, .sobrenos .data {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #3C593B; 
+    font-size: 12px; 
+    text-transform: uppercase; 
+    letter-spacing: 3px; 
+    margin-top: 80px; 
+    margin-bottom: 5px; 
+    display: block; 
+}
+
+.nossahistoria h3 {
+    font-family: 'Georgia', serif; 
+    color: #3C593B; 
+    font-size: 48px;
+    font-weight: normal; 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+
+.nossahistoria h3::after {
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 3px; 
+    background-color: #C19A6B; 
+    margin: 15px auto 0 auto; 
+}
+
+.nossahistoria .descricao {
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    line-height: 1.8; 
+    text-align: center; 
+}
+
+.container-historia {
+    max-width: 1200px; 
+    margin: 40px auto; 
+    padding: 0 50px;  
+}
+
+.timeline-container {
+    display: flex;
+    gap: 5px; 
+    width: 100%;
+}
+
+.timeline-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 10px;
+    background-color: #3C593B; 
+    color: #ffffff;
+    text-align: center;
+    font-family: sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+    clip-path: polygon(
+        0% 0%, 
+        calc(100% - 25px) 0%, 
+        100% 50%, 
+        calc(100% - 25px) 100%, 
+        0% 100%, 
+        25px 50%
+    );
+}
+
+.timeline-item:first-child {
+    clip-path: polygon(
+        0% 0%, 
+        calc(100% - 25px) 0%, 
+        100% 50%, 
+        calc(100% - 25px) 100%, 
+        0% 100%
+    );
+}
+
+.timeline-item:hover {
+    background-color: #1a2e1a; 
+}
+
+.timeline-item .year {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.timeline-item .label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .container-historia {
+        padding: 0 20px;
+    }
+
+    .timeline-container {
+        flex-direction: column;
+        gap: 15px; 
+    }
+
+    .timeline-item {
+        clip-path: none; 
+        border-radius: 8px; 
+        padding: 20px;
+        width: 100%;
+    }
+
+    .timeline-item:first-child {
+        clip-path: none;
+    }
+}
+
+@media (max-width: 480px) {
+    h3, h2, .nossahistoria h3 {
+        font-size: 32px;
+    }
+}
+
+.container-historia p {
+    margin-top: 40px;
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    line-height: 1.8; 
+    text-align: center;
 }
 
