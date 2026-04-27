@@ -598,6 +598,22 @@ h3 {
     font-size: 16px; 
     line-height: 1.8; 
     text-align: center; 
+    margin: 0; 
+    flex: 1; 
+}
+
+.qualidade-conteudo {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    gap: 50px; 
+    margin-top: 40px; 
+}
+
+.qualidade-conteudo img {
+    width: 200px; 
+    height: 200px; 
+    flex-shrink: 0; 
 }
 
 .rodape-completo {
@@ -785,5 +801,13 @@ h3 {
     }
     .col-mapa {
         justify-content: center;
+    }
+}
+
+@media (max-width: 800px) {
+    .qualidade-conteudo {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
     }
 }
