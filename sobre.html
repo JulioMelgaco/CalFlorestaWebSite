@@ -3,16 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/sobre.css">
     <title>Document</title>
 </head>
 <body>
 
+   <!-- <?php
+/**
+ * Carrega variáveis de um arquivo .env para o array $_ENV
+ * 
+ * @param string $path Caminho completo para o arquivo .env
+ * @return bool Retorna true se carregado, false caso contrário
+ */
+function loadEnv(string $path): bool 
+{
+    if (!file_exists($path)) {
+        return false;
+    }
+
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) {
+            continue;
+        }
+
+        $parts = explode('=', $line, 2);
+        
+        if (count($parts) === 2) {
+            $name = trim($parts[0]);
+            $value = trim($parts[1]);
+            
+            $_ENV[$name] = $value;
+            putenv("{$name}={$value}");
+        }
+    }
+
+    return true;
+}
+
+// Uso:
+loadEnv(__DIR__ . '/.env');
+$apiKey = $_ENV['GOOGLE_MAPS_API_KEY'] ?? 'CHAVE_NAO_ENCONTRADA';
+
+    loadEnv(__DIR__ . '/.env');
+    $apiKey = $_ENV['GOOGLE_MAPS_API_KEY'] ?? '';
+    ?>
+-->
     <header class="cabecalho">
         <nav>
             <div class="navbar">
                 <div class="navbar-container">
-                    <a href="index.html" class="navbar-logo"><img src="IMG/LOGO NOVA - fundo verde 2025_pagina_1.jpeg" alt=""></a>
+                    <a href="sobre.html" class="navbar-logo"><img src="img/logonavbar.jpeg" alt=""></a>
                     <button class="navbar-toggle">
                         <span class="bar"></span>
                         <span class="bar"></span>
@@ -53,25 +95,25 @@
         <div class="ciclo-completo">
 
             <div class="ciclo-completo-conteudo icone-cor-sustentabilidade" >
-                <img src="IMG/sustentabilidade.png" alt="">
+                <img src="img/sustentabilidade.png" alt="">
                 <h3>Sustentabilidade</h3>
                 <p>Compromisso real com a regeneração do ecossistema.</p>
             </div>
             
             <div class="ciclo-completo-conteudo icone-cor-mineracao">
-                <img src="IMG/mineracao1.png" alt="">
+                <img src="img/mineracao1.png" alt="">
                 <h3>Mineração</h3>
                 <p>Mineração própria com responsabilidade ambiental.</p>
             </div>
 
             <div class="ciclo-completo-conteudo icone-cor-laboratorio">
-                <img src="IMG/laboratorio2.png" alt="">
+                <img src="img/laboratorio2.png" alt="">
                 <h3>Laboratório</h3>
                 <p>Inovação aplicada para máxima eficiência mineral.</p>
             </div>
 
             <div class="ciclo-completo-conteudo icone-cor-produto">
-                <img src="IMG/caixa.png" alt="">
+                <img src="img/caixa.png" alt="">
                 <h3>Produto</h3>
                 <p>Processos movidos por fontes 100% renováveis.</p>
             </div>
@@ -145,7 +187,7 @@
                 <p>Com o inicio de suas atividades em 1965 (mais de SESSENTA anos) estamos aprimorando e desenvolvendo técnicas na extração do minério e producão da melhor Cal do mercado. Nos orgulhamos em ser uma EMPRESA FAMILIAR, estamos hoje na quarta geraçao dos saudosos "Sr. Valdivino e da D. Saneca", nossas histórias se misturam a todos dessa família, família que tambem se estende a tantos colaboradores que fazem/fizeram parte dessa uliStTuçao. Esses valores familiares estão enraizados no nosso DNA e se materializam em uma equipe permanente,assídua, comprometida, respeitada,
                 com indices de turnovers muito melhores que a média nacional.</p>
                 
-                <img src="IMG/iso.png" alt="Selo ISO 9001">
+                <img src="img/iso.png" alt="Selo ISO 9001">
             </div>
         </div>
     </section>
@@ -185,7 +227,7 @@
         <div class="rodape-container rodape-grid">
             
             <div class="rodape-coluna col-logo">
-                <img src="IMG/Logo_fundocinza.jpeg" alt="Cal Floresta" class="logo-footer">
+                <img src="img/logofundocinza.jpeg" alt="Cal Floresta" class="logo-footer">
                 
                 <div class="caixa-redes">
                     <a href="#" aria-label="WhatsApp">
@@ -205,18 +247,13 @@
             </div>
 
             <div class="rodape-coluna col-mapa">
-                <img src="https://via.placeholder.com/350x150/d3e4cd/333?text=Mapa+Localizacao" alt="Mapa" class="mapa-img">
+                <div id="map" style="height: 150px; width: 100%; border-radius: 8px;"></div>    
             </div>
 
-        </div>
+        <script src="js/script.js"></script>
 
-        <div class="rodape-direitos">
-            <p>© 2026 Cal Floresta | Criado por: MELHOR GRUPO DA UNIFOR</p>
-        </div>
-    </div>
-</footer>
+        <!--<script async src="https://maps.googleapis.com/maps/api/js?key=<?= $apiKey ?>&callback=initMap"></script>-->
+    </footer>
 
-
-    <script src="script.js"></script>
 </body>
 </html>
