@@ -1,0 +1,850 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+ 
+}
+
+section {
+    width: 100%;
+    padding: 40px 0;
+}
+
+/* Cores específicas para cada bloco */
+.section-cinza {
+    background-color: #cccccc;
+}
+
+.section-branca {
+    background-color: #ffffff;
+}
+
+/* Container para centralizar o conteúdo dentro da seção colorida */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background-color: rgb(1, 61, 21);
+    z-index: 1;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar-logo img{
+    width: auto;
+    height: 75px;
+}
+
+.navbar-container .navbar-menu {
+    display: flex;
+    text-align: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.navbar-container .navbar-menu li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 3px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: all 0.7s ease; /* Animação de transição */
+    white-space: nowrap;
+    display: inline-block; 
+}
+
+.navbar-container .navbar-menu li a:hover {
+    color: #ffffff;
+    background: #68BA7F;
+    border: 2px solid #68BA7F; 
+    transform: scale(1.15) translateY(-2px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background: #fff;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-container .navbar-menu.active {
+    display: flex;
+}
+
+.has-submenu {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    list-style: none;
+    background-color: rgb(1, 61, 21); 
+    padding: 10px 0;
+    border-radius: 10px;
+}
+
+@media (min-width: 801px) {
+    .submenu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 180px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .has-submenu:hover .submenu {
+        display: block;
+    }
+    
+    .submenu li a {
+        font-size: 1rem !important; 
+        display: block;
+        padding: 10px 20px !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .submenu {
+        position: static; 
+        width: 100%;
+        background: rgba(0, 0, 0, 0.1); 
+        margin-top: 10px;
+    }
+
+    .has-submenu.active .submenu {
+        display: block;
+    }
+
+}
+
+@media (max-width: 800px) {
+    .navbar {
+        backdrop-filter: none;
+    }
+
+    .navbar-container .navbar-menu {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.7rem !important; 
+        position: absolute;
+        height: 100vh;
+        width: 250px;
+        top: 0;
+        right: 0;
+        padding: 5rem 1.5rem;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+    }
+
+    .navbar-toggle {
+        display: block;
+        z-index: 1;
+    }
+
+        .navbar-toggle.active .bar:nth-child(2){
+        opacity: 0;
+    }
+
+    .navbar-toggle.active .bar:nth-child(1){
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .navbar-toggle.active .bar:nth-child(3){
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px){
+    .navbar-container {
+        padding: 0 1rem;
+    }
+
+    .navbar-logo {
+        font-size: 1.7rem;
+    }
+
+    .navbar-container .navbar-menu li a {
+        font-size: 1.2rem;
+        padding: 3px 15px;
+    }
+
+}
+
+.cabecalho {
+    width: 100%;
+    height: 500px;
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('quadradosustentabilidade3.jpeg');
+    background-size: cover;
+    background-position: center;
+    display: flex;  
+    flex-direction: column;
+}
+
+.container-cabecalho {
+    width: 100%;
+    max-width: 1200px; /*Não importa o tamanho da tela, o conteúdo não pode ser maior que 1200px.*/
+    margin: 0 auto;    
+    box-sizing: border-box;
+    display: flex;
+    align-items: center; 
+    height: 100%;      
+    padding: 0 50px;
+}
+
+img {
+    width: auto;
+    height: 75px;
+}
+
+.conteudo-cabecalho {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    font-family: sans-serif;
+}
+
+.conteudo-cabecalho h1 {
+    font-size: 48px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
+}
+
+.conteudo-cabecalho p {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .container-cabecalho {
+        padding: 0 50px;
+    }
+    
+    ul {
+        gap: 10px;
+    }
+    
+    li {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+    
+    .logo img {
+        height: 50px;
+    }
+}
+
+h2 {
+    text-align: center;
+    font-family: 'Georgia', serif; 
+    color: #3C593B; 
+    font-weight: normal;
+    font-size: 48px;
+    margin: 0px auto 30px auto; 
+    position: relative; 
+}
+
+h2::after {
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 3px; 
+    background-color: #C19A6B; 
+    margin: 15px auto 0 auto; 
+}
+
+.ciclo-completo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 40px auto; 
+    padding: 0 50px;
+}
+
+.ciclo-completo-conteudo {
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    flex: 0 1 250px;
+    margin-bottom: 20px;
+    border: 3px solid #0000004D;
+}
+
+.ciclo-completo-conteudo h3{
+    font-size: 22px;
+    word-break: break-word;
+    color: #3C593B;
+    margin: 5px 0;
+}
+
+.ciclo-completo-conteudo p {
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+    font-size: 16px; 
+    text-align: center; 
+    margin: 5px 0;
+}
+
+.ciclo-completo-conteudo img {
+    width: 50px;
+    height: 50px;
+}
+
+.icone-cor-sustentabilidade{
+    background-color: #E8F5E9;
+    border-color: #C8E6C9;
+    
+}
+
+.icone-cor-mineracao{ 
+    background-color: #F5F5F5;
+    border-color: #E0E0E0;
+}
+
+.icone-cor-laboratorio{ 
+    background-color: #E3F2FD;
+    border-color: #BBDEFB;
+}
+
+.icone-cor-produto{ 
+    background-color: #E0EFE0; 
+    border-color: #A8D1A8;
+}
+
+@media (max-width: 768px) { 
+    .ciclo-completo {
+        justify-content: center;
+        flex-direction: column;  
+        align-items: center;
+    }
+    
+    .ciclo-completo-conteudo {
+        width: 90%; 
+    }
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+}
+
+/*div 1 - planejamento para a autossuficiência */
+
+.planejamento{
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #cccccc;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.titulo{
+    font-family: 'Georgia', serif;
+    font-size: 48px;
+    color: #3C593B;
+    font-weight: normal;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.titulo::after{
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #C19A6B;
+    margin: 15px auto 0 auto;
+}
+
+.subtitulo{
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+}
+
+.cards{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.card{
+    width: 320px;
+    height: 320px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.seta{
+    font-size: 60px;
+    color: #3C593B;
+}
+
+.texto{
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+}
+
+/* div 2 - responsabilidade social e corporativa */
+
+.responsabilidade{
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.titulo-responsabilidade{
+    font-family: 'Georgia', serif;
+    font-size: 48px;
+    color: #3C593B;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.titulo-responsabilidade::after{
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #C19A6B;
+    margin: 15px auto 0 auto;
+}
+
+.texto-responsabilidade{
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+}
+
+.cards-responsabilidade{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.item-responsabilidade{
+    width: 220px;
+    text-align: center;
+}
+
+.item-responsabilidade img{
+    width: 42px;
+    height: auto;
+    margin-bottom: 14px;
+}
+
+.item-responsabilidade h3{
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    color: #3C593B;
+    font-weight: normal;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.item-responsabilidade p{
+    font-size: 15px;
+    line-height: 1.7;
+    color: #222222;
+}
+
+@media(max-width: 768px){
+
+    .titulo-responsabilidade{
+        font-size: 32px;
+    }
+
+    .texto-responsabilidade{
+        font-size: 15px;
+    }
+
+    .cards-responsabilidade{
+        gap: 40px;
+    }
+
+    .item-responsabilidade{
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .item-responsabilidade h3{
+        font-size: 17px;
+    }
+
+    .item-responsabilidade p{
+        font-size: 13px;
+    }
+
+    .item-responsabilidade img{
+        width: 38px;
+    }
+}
+
+/* div 3 - controle e tecnologia na indústria */
+
+.tecnologia-industria{
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #cccccc;
+}
+
+.titulo-tecnologia{
+    font-family: 'Georgia', serif;
+    font-size: 48px;
+    color: #3C593B;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.titulo-tecnologia::after{
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #C19A6B;
+    margin: 15px auto 0 auto;
+}
+
+.texto-tecnologia{
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+}
+
+.imagem-industria{
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.imagem-industria img{
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+.texto-inferior{
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+}
+
+@media(max-width: 768px){
+
+    .titulo,
+    .titulo-responsabilidade,
+    .titulo-tecnologia{
+        font-size: 32px;
+    }
+
+    .cards{
+        flex-direction: column;
+    }
+
+    .seta{
+        transform: rotate(90deg);
+    }
+
+    .subtitulo,
+    .texto,
+    .texto-responsabilidade,
+    .texto-tecnologia,
+    .texto-inferior,
+    .item-responsabilidade p{
+        font-size: 15px;
+    }
+
+    .card{
+        width: 100%;
+        max-width: 320px;
+        height: 320px;
+    }
+
+    .item-responsabilidade{
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .item-responsabilidade h3{
+        font-size: 22px;
+    }
+}
+
+.rodape-completo {
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.rodape-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.rodape-verde {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 30px 0;
+}
+
+.rodape-verde .rodape-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.conteudo-footer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.conteudo-footer:not(:last-child) {
+    border-right: 1px solid #cccccc;
+}
+
+.titulo-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.titulo-footer h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.titulo-footer svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.conteudo-footer p { font-size: 14px; margin: 0; color: #e0e0e0; }
+.conteudo-footer p span { margin: 0 10px; color: rgba(255,255,255,0.4); }
+.link-email { color: #e0e0e0; font-size: 14px; text-decoration: underline; }
+.link-email:hover { color: #ffffff; }
+
+.rodape-verde {
+    background-color: rgb(1, 61, 21); 
+    color: #ffffff;
+}
+
+.rodape-escuro {
+    background-color: #cccccc; 
+    color: #1a1a1a; 
+}
+
+.rodape-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    padding: 60px 20px 40px 20px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.rodape-coluna {
+    flex: 1;
+}
+
+.col-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-footer {
+    margin-bottom: 20px;
+    width: auto;
+    max-width: 400px;
+}
+
+.caixa-redes {
+    padding: 10px 20px;
+    border-radius: 4px;
+    display: flex;
+    gap: 15px;
+}
+
+.caixa-redes a {
+    color: rgb(1, 61, 21); 
+    transition: color 0.3s ease;
+}
+.caixa-redes a:hover {
+    color: #C19A6B; 
+}
+
+.col-endereco {
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 15px;  
+}
+
+.col-endereco h3 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 15px;
+    margin-top: 0; 
+    color: rgb(1, 61, 21);
+}
+
+.col-endereco p {
+    color: #1a1a1a; 
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.col-mapa {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mapa-img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.rodape-direitos {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #383838;
+    background-color: #2a2a2a;
+}
+
+.rodape-direitos p {
+    margin: 0;
+    font-size: 12px;
+    color: #cccccc;
+    opacity: 0.8;
+}
+
+@media (max-width: 800px) {
+    .rodape-verde .rodape-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .conteudo-footer:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 30px;
+    }
+
+    .rodape-grid {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+        align-items: center;
+    }
+    .col-endereco {
+        padding: 0;
+    }
+    .col-mapa {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 800px) {
+    .qualidade-conteudo {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
