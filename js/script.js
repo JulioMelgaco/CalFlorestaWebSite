@@ -4,7 +4,7 @@ const navbarMenu = document.querySelector('.navbar-menu')
 
 navbarToggle.addEventListener('click', () => { 
     navbarToggle.classList.toggle('active')
-    navbarMenu.classList.toggle('active')   
+    navbarMenu.classList.toggle('active')
 })
 
 const submenuToggle = document.querySelector('.submenu-toggle');
@@ -19,17 +19,17 @@ submenuToggle.addEventListener('click', (e) => {
 
 // API Maps
 
-function initMap() {
+window.initMap = function() {
     const localizacao = { lat: -20.46537785439242, lng: -45.538485018341106 }; 
+
     const mapa = new google.maps.Map(document.getElementById("map"), {
         zoom: 15,
         center: localizacao,
-        disableDefaultUI: false
     });
 
     new google.maps.Marker({
         position: localizacao,
         map: mapa,
-        title: "Cal Floresta Ind e Comércio"
+        title: "Cal Floresta"
     });
-}
+};

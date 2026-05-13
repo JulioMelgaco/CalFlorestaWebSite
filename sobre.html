@@ -8,6 +8,48 @@
 </head>
 <body>
 
+   <!-- <?php
+/**
+ * Carrega variáveis de um arquivo .env para o array $_ENV
+ * 
+ * @param string $path Caminho completo para o arquivo .env
+ * @return bool Retorna true se carregado, false caso contrário
+ */
+function loadEnv(string $path): bool 
+{
+    if (!file_exists($path)) {
+        return false;
+    }
+
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) {
+            continue;
+        }
+
+        $parts = explode('=', $line, 2);
+        
+        if (count($parts) === 2) {
+            $name = trim($parts[0]);
+            $value = trim($parts[1]);
+            
+            $_ENV[$name] = $value;
+            putenv("{$name}={$value}");
+        }
+    }
+
+    return true;
+}
+
+// Uso:
+loadEnv(__DIR__ . '/.env');
+$apiKey = $_ENV['GOOGLE_MAPS_API_KEY'] ?? 'CHAVE_NAO_ENCONTRADA';
+
+    loadEnv(__DIR__ . '/.env');
+    $apiKey = $_ENV['GOOGLE_MAPS_API_KEY'] ?? '';
+    ?>
+-->
     <header class="cabecalho">
         <nav>
             <div class="navbar">
@@ -208,14 +250,10 @@
                 <div id="map" style="height: 150px; width: 100%; border-radius: 8px;"></div>    
             </div>
 
-            <script src="js/script.js"></script>
+        <script src="js/script.js"></script>
 
-            <script async 
-                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVCigCsUEgel4kf2PBkfp1WBPHX8eZFMU&callback=initMap">
-            </script>                                                                    
+        <!--<script async src="https://maps.googleapis.com/maps/api/js?key=<?= $apiKey ?>&callback=initMap"></script>-->
     </footer>
 
-
-    <script src="js/script.js"></script>
 </body>
 </html>
