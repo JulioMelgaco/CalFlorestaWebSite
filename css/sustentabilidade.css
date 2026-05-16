@@ -591,8 +591,8 @@ body{
 }
 
 .imagem-industria{
-    width: 100%;
-    margin-bottom: 50px;
+    max-width: 1100px;
+    margin: 0 auto 50px auto;
 }
 
 .imagem-industria img{
