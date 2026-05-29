@@ -82,10 +82,7 @@ section {
 .navbar-container .navbar-menu li a:hover,
 .navbar-container .navbar-menu li a.active {
     color: #ffffff;
-    background: #68BA7F;
-    border: 2px solid #68BA7F;
     transform: scale(1.15) translateY(-2px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .navbar-toggle {
@@ -359,9 +356,9 @@ h3 {
 }
 
 .icone-cor-sustentabilidade { background-color: #E8F5E9; border-color: #C8E6C9; }
-.icone-cor-mineracao        { background-color: #F5F5F5; border-color: #E0E0E0; }
-.icone-cor-laboratorio      { background-color: #E3F2FD; border-color: #BBDEFB; }
-.icone-cor-produto          { background-color: #E0EFE0; border-color: #A8D1A8; }
+.icone-cor-mineracao        { background-color: #E8F5E9; border-color: #C8E6C9; }
+.icone-cor-laboratorio      { background-color: #E8F5E9; border-color: #C8E6C9; }
+.icone-cor-produto          { background-color: #E0EFE0; border-color: #C8E6C9; }
 
 @media (max-width: 768px) {
     .ciclo-completo {

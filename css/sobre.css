@@ -82,10 +82,7 @@ section {
 
 .navbar-container .navbar-menu li a:hover {
     color: #ffffff;
-    background: #68BA7F;
-    border: 2px solid #68BA7F; 
     transform: scale(1.15) translateY(-2px); 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
 }
 
 .navbar-toggle {
@@ -334,23 +331,8 @@ h2::after {
     height: 50px;
 }
 
-.icone-cor-sustentabilidade{
-    background-color: #E8F5E9;
-    border-color: #C8E6C9;
-    
-}
 
-.icone-cor-mineracao{ 
-    background-color: #F5F5F5;
-    border-color: #E0E0E0;
-}
-
-.icone-cor-laboratorio{ 
-    background-color: #E3F2FD;
-    border-color: #BBDEFB;
-}
-
-.icone-cor-produto{ 
+.icone-cor { 
     background-color: #E0EFE0; 
     border-color: #A8D1A8;
 }
@@ -379,14 +361,6 @@ h2::after {
 
 .sobrenos h2 {
     margin-top: 10px; 
-}
-
-h3 {
-    font-family: 'Georgia', serif; 
-    color: #3C593B; 
-    font-weight: normal;
-    font-size: 48px;
-    margin-top: 0px;
 }
 
 .sobrenos-video {
