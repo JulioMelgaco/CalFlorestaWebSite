@@ -420,24 +420,9 @@ h2::after {
     height:50px;
 }
 
-.icone-cor-sustentabilidade{
-    background-color:#E8F5E9;
-    border-color:#C8E6C9;
-}
-
-.icone-cor-mineracao{
-    background-color:#F5F5F5;
-    border-color:#E0E0E0;
-}
-
-.icone-cor-laboratorio{
-    background-color:#E3F2FD;
-    border-color:#BBDEFB;
-}
-
-.icone-cor-produto{
-    background-color:#E0EFE0;
-    border-color:#A8D1A8;
+.icone-cor { 
+    background-color: #E0EFE0; 
+    border-color: #A8D1A8;
 }
 
 /* O QUE É CAL */

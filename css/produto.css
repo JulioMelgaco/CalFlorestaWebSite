@@ -315,6 +315,7 @@ h2::after {
     flex: 0 1 250px;
     margin-bottom: 20px;
     border: 3px solid #0000004D;
+    transition:all .3s ease;
 }
 
 .ciclo-completo-conteudo h3{
@@ -335,6 +336,11 @@ h2::after {
 .ciclo-completo-conteudo img {
     width: 50px;
     height: 50px;
+}
+
+.ciclo-completo-conteudo:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
 }
 
 .icone-cor { 
