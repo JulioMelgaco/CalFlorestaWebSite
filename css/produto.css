@@ -15,6 +15,11 @@ section {
     padding: 40px 0;
 }
 
+p {
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #666666; 
+}
+
 /* Cores específicas para cada bloco */
 .section-cinza {
     background-color: #cccccc;
@@ -82,10 +87,7 @@ section {
 
 .navbar-container .navbar-menu li a:hover {
     color: #ffffff;
-    background: #68BA7F;
-    border: 2px solid #68BA7F; 
     transform: scale(1.15) translateY(-2px); 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
 }
 
 .navbar-toggle {
@@ -253,7 +255,8 @@ img {
 }
 
 .conteudo-cabecalho p {
-    font-size: 20px;
+    color: #fff;
+    font-size: 16px;
     margin-top: 20px;
 }
 
@@ -334,23 +337,7 @@ h2::after {
     height: 50px;
 }
 
-.icone-cor-sustentabilidade{
-    background-color: #E8F5E9;
-    border-color: #C8E6C9;
-    
-}
-
-.icone-cor-mineracao{ 
-    background-color: #F5F5F5;
-    border-color: #E0E0E0;
-}
-
-.icone-cor-laboratorio{ 
-    background-color: #E3F2FD;
-    border-color: #BBDEFB;
-}
-
-.icone-cor-produto{ 
+.icone-cor { 
     background-color: #E0EFE0; 
     border-color: #A8D1A8;
 }
@@ -385,7 +372,7 @@ h2::after {
 
 .esquerda-informacao p {
     text-align: left;
-    font-size: 24px;
+    font-size: 16px;
     line-height: 1.3;
 }
 
@@ -401,7 +388,7 @@ h2::after {
 
 .garantia-qualidade p{
     text-align: right;
-    font-size: 24px;
+    font-size: 16px;
     line-height: 1.3;
 }
 
@@ -458,7 +445,7 @@ h2::after {
 }
 
 .granulometria p {
-    font-size: 24px;
+    font-size: 16px;
     text-align: center;
 }
 
@@ -477,17 +464,19 @@ h2::after {
 .descricao-granulometria {
     border-radius: 4px;
     padding: 5px 30px;
-    background-color: #003D11;
+    background-color: #3C593B;
+
 }
 
 .descricao-granulometria p {
+    color: white;
     font-size: 16px;
     margin-top: 10px;
 }
 
 .direita-informacao p {
     text-align: right;
-    font-size: 24px;
+    font-size: 16px;
     line-height: 1.3;
 }
 
