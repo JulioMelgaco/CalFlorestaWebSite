@@ -387,6 +387,13 @@ h2::after {
     border-radius: 8px; 
 }
 
+.sobrenos-imagem {   /* parte que esta substituindo o video por enquanto */
+    margin: 40px 0;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+}
+
 .sobrenos p{
     font-family: Arial, Helvetica, sans-serif; 
     color: #666666; 
