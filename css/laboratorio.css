@@ -319,21 +319,31 @@ h3 {
 .ciclo-completo {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+    justify-content: space-between;
     max-width: 1200px;
     margin: 0 auto 40px auto;
     padding: 0 50px;
 }
 
 .ciclo-completo-conteudo {
-    border-radius: 10px;
-    text-align: center;
-    padding: 20px;
-    box-sizing: border-box;
     flex: 0 1 250px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
     border: 3px solid #0000004D;
-    transition:all .3s ease;
+    transition: all .3s ease;
+
+    /* importante */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ciclo-completo-conteudo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
 }
 
 .ciclo-completo-conteudo h3 {
@@ -354,11 +364,6 @@ h3 {
 .ciclo-completo-conteudo img {
     width: 50px;
     height: 50px;
-}
-
-.ciclo-completo-conteudo:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 20px rgba(0,0,0,0.08);
 }
 
 .icone-cor { 
