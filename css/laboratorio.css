@@ -144,7 +144,6 @@ section {
         padding: 5rem 1.5rem;
         box-shadow: 0 10px 10px rgba(0,0,0,0.5);
         backdrop-filter: blur(10px);
-        background-color: rgb(1, 61, 21);
     }
     .navbar-container .navbar-menu.active { display: flex; }
     .navbar-toggle { display: block; z-index: 1; }
@@ -351,6 +350,8 @@ h3 {
     word-break: break-word;
     color: #3C593B;
     margin: 5px 0;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .ciclo-completo-conteudo p {
@@ -415,7 +416,7 @@ h3 {
 
 .certificacao-texto p {
     font-family: Arial, Helvetica, sans-serif;
-    color: #444444;
+    color: #666666;
     font-size: 16px;
     line-height: 1.8;
     text-align: center;
@@ -451,7 +452,7 @@ h3 {
 
 .equipe-texto p {
     font-family: Arial, Helvetica, sans-serif;
-    color: #444444;
+    color: #666666;
     font-size: 16px;
     line-height: 1.8;
     text-align: center;
@@ -488,7 +489,7 @@ h3 {
 
 .transparencia-descricao {
     font-family: Arial, Helvetica, sans-serif;
-    color: #444444;
+    color: #666666;
     font-size: 16px;
     line-height: 1.8;
     max-width: 700px;
